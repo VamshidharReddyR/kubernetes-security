@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: application-reader
+  namespace: application
+  labels:
+    app.kubernetes.io/name: application-reader
+    app.kubernetes.io/part-of: kubernetes-security
+
+automountServiceAccountToken: false

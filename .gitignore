@@ -1,0 +1,30 @@
+# Kubernetes credentials
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+
+# Private keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Secret files
+*-secret.local.yaml
+*-secret.local.yml
+secrets/*.enc.yaml
+
+# Editor and temporary files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
