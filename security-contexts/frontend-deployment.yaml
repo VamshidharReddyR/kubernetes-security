@@ -23,14 +23,14 @@ spec:
 
       securityContext:
         runAsNonRoot: true
-        runAsUser: 10001
-        runAsGroup: 10001
+        runAsUser: 101
+        runAsGroup: 101
         seccompProfile:
           type: RuntimeDefault
 
       containers:
         - name: frontend
-          image: nginx:1.27-alpine
+          image: nginxinc/nginx-unprivileged:1.27-alpine
 
           ports:
             - containerPort: 8080
@@ -42,6 +42,13 @@ spec:
               drop:
                 - ALL
 
+          volumeMounts:
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+
+            - name: nginx-run
+              mountPath: /var/run
+
           resources:
             requests:
               cpu: 100m
@@ -49,3 +56,10 @@ spec:
             limits:
               cpu: 500m
               memory: 256Mi
+
+      volumes:
+        - name: nginx-cache
+          emptyDir: {}
+
+        - name: nginx-run
+          emptyDir: {}
