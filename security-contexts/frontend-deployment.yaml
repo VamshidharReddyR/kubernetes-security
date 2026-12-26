@@ -59,7 +59,9 @@ spec:
 
       volumes:
         - name: nginx-cache
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 100Mi
 
         - name: nginx-run
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 20Mi
